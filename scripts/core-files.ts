@@ -11,6 +11,7 @@ const CORE_DIRS = [
   "src/lib/upload",
   "src/prompts",
   "src/app/api",
+  "src/features/game/core",
   "scripts",
 ];
 

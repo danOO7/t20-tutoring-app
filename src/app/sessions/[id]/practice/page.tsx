@@ -3,7 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Badge, Button, PageShell } from "@/components/ui";
 import { mission } from "@mission";
-import { getSession } from "@/lib/store";
+import { getProfile, getSession } from "@/lib/store";
+import { GameMount } from "@/features/game/core/GameMount";
+import { gameProblem, toGameQuestions } from "@/features/game/core/questions";
 import { features } from "@/features";
 import { FlashcardInput } from "./FlashcardInput";
 import { StartingPractice } from "./StartingPractice";
@@ -34,11 +36,24 @@ async function Practice({ id }: { id: string }) {
   const ready = practice.status === "ready";
   const flagged = practice.questions.filter((q) => q.check_status === "flagged");
   const practiceFeatures = features.filter((f) => f.Practice);
+  const game = mission.practice.mode === "game";
+  const learnerName = game ? ((await getProfile())?.learnerName || mission.learner.name).trim().split(/\s+/)[0] : "";
+  const submit = (
+    <Button type="submit" size="lg" data-step="submit-answers">
+      How did I do?
+    </Button>
+  );
 
   return (
     <PageShell title={session.material.title || "Practice"} intro="Step 3 of 4: answer what you can — your try is what counts.">
       {!ready ? (
         <StartingPractice sessionId={id} status={practice.status} error={practice.error} count={mission.practice.count} />
+      ) : game ? (
+        <form action={submitAnswers.bind(null, id)} className="grid gap-6">
+          <GameMount sessionId={id} questions={toGameQuestions(practice.questions)} learnerName={learnerName} problem={gameProblem(practice.questions)}>
+            {submit}
+          </GameMount>
+        </form>
       ) : (
         <form action={submitAnswers.bind(null, id)} className="grid gap-6">
           <div className="grid gap-4">
@@ -105,11 +120,7 @@ async function Practice({ id }: { id: string }) {
             </p>
           )}
 
-          <div>
-            <Button type="submit" size="lg" data-step="submit-answers">
-              How did I do?
-            </Button>
-          </div>
+          <div>{submit}</div>
         </form>
       )}
     </PageShell>

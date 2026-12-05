@@ -80,6 +80,39 @@ if (!lock) {
   );
 }
 
+// 3b. Game mode (mission.practice.mode = "game"): a real team game, multiple choice only
+if (mission.practice.mode === "game") {
+  const other = mission.practice.questionTypes.filter((t) => t !== "multiple_choice");
+  check("game mode: multiple-choice questions only", other.length === 0, `set practice.questionTypes to ["multiple_choice"] (has ${other.join(", ")})`);
+  const teamGame = read("src/features/game/team/TeamGame.ts");
+  const teamConfig = read("src/features/game/team/game.config.ts");
+  const templated = /template:\s*true/.test(teamGame) || /template:\s*true/.test(teamConfig);
+  const copied = /from\s+["'][^"']*examples/.test(teamGame + teamConfig);
+  check(
+    "game mode: team game registered",
+    !!teamGame && !!teamConfig && !templated && !copied,
+    !teamGame || !teamConfig
+      ? "src/features/game/team/TeamGame.ts and game.config.ts are required"
+      : copied
+        ? "the team game imports a reference example — write your own game from your stickies"
+        : "src/features/game/team/ is still the template — build your game (see src/features/game/README.md)",
+  );
+  const envText = [".env", ".env.local", ".env.development", ".env.production"].map(read).join("\n");
+  check(
+    "game mode: no reference game selected",
+    !process.env.NEXT_PUBLIC_GAME_EXAMPLE && !/^\s*NEXT_PUBLIC_GAME_EXAMPLE\s*=\s*\S/m.test(envText),
+    "unset NEXT_PUBLIC_GAME_EXAMPLE — reference games are previews only",
+  );
+  const stage = read("src/features/game/core/GameStage.tsx");
+  const practicePage = read("src/app/sessions/[id]/practice/page.tsx");
+  check("game mode: hidden q_<id> answer fields", stage.includes('type="hidden" name={`q_${'), "the wrapper must write each answer to a hidden q_<id> field");
+  check(
+    "game mode: practice page mounts the game in the answer form",
+    practicePage.includes("<GameMount") && practicePage.includes("submitAnswers") && practicePage.includes('data-step="submit-answers"'),
+    "keep <GameMount> inside the practice form with the submit-answers button",
+  );
+}
+
 // 4. Fixtures parse and pass the app's own validators against the current config
 try {
   const material = JSON.parse(read("fixtures/read-material.json"));

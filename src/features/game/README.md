@@ -121,6 +121,10 @@ only the **first try** is graded.
 - **Movement:** `addBody` / `launch` (Arcade physics), `tweenTo`,
   `followCamera`, `tileGrid`, `NodeMap` (places joined by paths, with `path`
   and `moveAlong`).
+- **Gotchas:** to put a physics object back (a ball, a ship), call
+  `body.reset(x, y)`; `setPosition` alone gets undone by the physics step.
+  Don't let one target sit in front of another on the way to it (check the
+  phone layout too, where the screen is narrow and tall).
 - Plus all of Phaser 3 (`import Phaser from "phaser"`): particles, tweens,
   cameras, tilemaps. Draw shapes in code; small local images can go in
   `public/game/`. Nothing from the internet.

@@ -32,6 +32,10 @@ The app is four screens:
 - `docs/starter/src/features/` — the extension slot for new work. A `Feature` can
   add a component to each practice question and/or the results screen; turn
   it on by id in `mission.features`. `read-aloud.tsx` is the example.
+- **Practice as a game:** if the team's Practice is a game, set
+  `practice.mode: "game"` (multiple choice only) and build a new game from
+  their stickies in `src/features/game/team/` — follow
+  `src/features/game/README.md`. Never ship a reference example.
 - `docs/starter/src/theme/` and page copy in `docs/starter/src/app/**` — the look and
   the words.
 
@@ -41,7 +45,8 @@ Core files are locked by `core.lock.json` — `npm run check` fails if any of
 them change, are deleted, **or new files appear in core dirs**:
 
 - `src/lib/store/`, `src/lib/ai/`, `src/lib/checks/`, `src/lib/jobs/`,
-  `src/lib/upload/`, `src/prompts/`, `src/app/api/`, `scripts/` (all files)
+  `src/lib/upload/`, `src/prompts/`, `src/app/api/`, `scripts/`,
+  `src/features/game/core/` (all files)
 - `src/features/types.ts`
 - Plus the five `data-step` hooks (`save-profile`, `use-sample`,
   `start-practice`, `submit-answers`, `results-summary`) — the check and the

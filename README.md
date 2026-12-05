@@ -27,6 +27,16 @@ everything works offline. On the "What I'm studying" screen, click
 - `src/features/` — add a feature and switch it on in the config.
 - `src/theme/` — the look.
 
+### Practice as a game
+
+Set `practice.mode: "game"` (multiple choice only) and have your Devin build
+your game from your stickies — see [`src/features/game/README.md`](src/features/game/README.md).
+Paste this into your team's Devin:
+
+> Our Practice is a game. Read the game stickies on our Practice card and build
+> a new game from them in `src/features/game/team/`, following
+> `src/features/game/README.md`.
+
 ## Check your work
 
 ```bash

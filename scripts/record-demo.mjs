@@ -49,6 +49,59 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const beat = (ms = 1200) => page.waitForTimeout(ms);
 
+// Game mode: play with the keyboard path every game supports (number key picks,
+// Enter/Space plays), miss one on purpose, answer the rest right, then submit.
+async function playGame() {
+  const root = page.locator("[data-game-root]");
+  const attr = (name) => root.getAttribute(name);
+  const over = async () => ["game-over", "finished"].includes(await attr("data-game-state"));
+  await page.locator("[data-game-start]").waitFor({ timeout: 30000 });
+  await beat(1500);
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelector("[data-game-root]")?.getAttribute("data-game-state") === "playing");
+  await beat(800);
+  let missed = false;
+  let shot = false;
+  for (let turn = 0; turn < 40 && !(await over()); turn++) {
+    const tries = Number(await attr("data-game-tries"));
+    const keys = JSON.parse((await attr("data-game-choices")) || "[]");
+    const prompt = ((await page.locator("[data-game-prompt]").innerText()) ?? "").trim();
+    const answer = fixtureQuestions.find((q) => q.prompt?.trim() === prompt)?.answer?.trim().toUpperCase();
+    let i = Math.max(0, keys.indexOf(answer));
+    if (!missed && keys.length > 1) {
+      i = (i + 1) % keys.length;
+      missed = true;
+    }
+    await page.keyboard.press(String(i + 1));
+    await beat(600);
+    for (let push = 0; push < 4 && Number(await attr("data-game-tries")) === tries && !(await over()); push++) {
+      await page.keyboard.press("Enter");
+      if (!shot && turn >= 1) {
+        await beat(250);
+        await page.screenshot({ path: path.join(shotsDir, "step-3-practice.png") });
+        shot = true;
+      }
+      await page
+        .waitForFunction((t) => Number(document.querySelector("[data-game-root]")?.getAttribute("data-game-tries")) > t, tries, { timeout: 8000 })
+        .catch(() => {});
+    }
+    await page
+      .waitForFunction(
+        () => {
+          const s = document.querySelector("[data-game-root]")?.getAttribute("data-game-state");
+          return s !== "right" && s !== "wrong";
+        },
+        null,
+        { timeout: 8000 },
+      )
+      .catch(() => {});
+    await beat(700);
+  }
+  if (!shot) await page.screenshot({ path: path.join(shotsDir, "step-3-practice.png") });
+  await page.locator('[data-step="submit-answers"]').waitFor({ timeout: 15000 });
+  await beat(1500);
+}
+
 try {
   // Screen 1: Get to know me
   await page.goto(`${base}/onboard`, { waitUntil: "networkidle" });
@@ -71,10 +124,11 @@ try {
   // Screen 3: Practice — answer each question by type
   await page.locator('[data-step="start-practice"]').click();
   await page.waitForURL("**/practice");
-  await page.locator("[data-question-type]").first().waitFor({ timeout: 60000 });
+  await page.locator("[data-question-type], [data-game-root]").first().waitFor({ timeout: 60000 });
   await beat(1200);
   let missedOne = false;
-  for (const fieldset of await page.locator("[data-question-type]").all()) {
+  if (await page.locator("[data-game-root]").count()) await playGame();
+  else for (const fieldset of await page.locator("[data-question-type]").all()) {
     const type = await fieldset.getAttribute("data-question-type");
     const prompt = ((await fieldset.locator("p").first().innerText()) ?? "").trim();
     const fq = fixtureQuestions.find((q) => q.prompt?.trim() === prompt);
@@ -99,7 +153,7 @@ try {
     await beat(300);
   }
   await beat(800);
-  await page.screenshot({ path: path.join(shotsDir, "step-3-practice.png") });
+  if (!(await page.locator("[data-game-root]").count())) await page.screenshot({ path: path.join(shotsDir, "step-3-practice.png") });
 
   // Screen 4: How did I do
   await page.locator('[data-step="submit-answers"]').click();

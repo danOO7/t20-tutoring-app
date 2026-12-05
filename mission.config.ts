@@ -7,6 +7,8 @@ export type Level = "beginner" | "intermediate" | "advanced";
 export type QuestionType = "multiple_choice" | "fill_in" | "short_answer" | "scenario" | "flashcard";
 export type MaterialKind = "text" | "photo" | "pdf";
 export type FeedbackTone = "encouraging" | "direct" | "playful";
+/** "quiz": the question form. "game": the team's game from src/features/game/team/ (multiple choice only). */
+export type PracticeMode = "quiz" | "game";
 
 export interface MissionConfig {
   appName: string;
@@ -15,7 +17,7 @@ export interface MissionConfig {
   topic: string;
   level: Level; // screen 1
   material: { kinds: MaterialKind[]; prompt: string; examples: string }; // screen 2
-  practice: { questionTypes: QuestionType[]; count: number }; // screen 3
+  practice: { questionTypes: QuestionType[]; count: number; mode?: PracticeMode }; // screen 3
   feedback: { tone: FeedbackTone }; // screen 4
   features: string[]; // ids from src/features
   theme: { accent: string; headingFont?: string };
@@ -39,6 +41,7 @@ export const mission: MissionConfig = {
   practice: {
     questionTypes: ["multiple_choice", "fill_in", "short_answer"],
     count: 5,
+    mode: "quiz", // "game" turns screen 3 into the team's game: see src/features/game/README.md
   },
   feedback: { tone: "encouraging" },
   features: ["read-aloud"],

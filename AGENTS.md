@@ -20,12 +20,14 @@ This is a participant kit, not a finished app — the buildathon check
   `fixtures/`, `src/features/`, `src/theme/`, copy in `src/app/**`.
 - **Core is locked**: everything under `src/lib/store/`, `src/lib/ai/`,
   `src/lib/checks/`, `src/lib/jobs/`, `src/lib/upload/`, `src/prompts/`,
-  `src/app/api/`, `scripts/`, plus `src/features/types.ts` — changing,
+  `src/app/api/`, `scripts/`, `src/features/game/core/`, plus `src/features/types.ts` — changing,
   deleting or adding files there fails the check. New work goes in
   `src/features/` or `src/app/`.
 - **Keep the `data-step` hooks** (`save-profile`, `use-sample`,
   `start-practice`, `submit-answers`, `results-summary`) on their controls —
   the check and `npm run demo:record` drive the app through them.
+- **Practice as a game**: build it from the team's stickies in
+  `src/features/game/team/` only, following `src/features/game/README.md`.
 - **Rewrite `fixtures/`** whenever the learner, topic or question types
   change, and never send the learner's name to the AI.
 - Finish with `npm run check` and a click through the four screens.

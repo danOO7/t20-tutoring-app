@@ -130,8 +130,11 @@ export class GameController {
     });
   }
 
+  /** Ignored until the current question has had a try, so a doubled call can't skip one. */
   next() {
     if (this.over) return;
+    const cur = this.questions[this.snap.index];
+    if (cur && !(cur.id in this.snap.answers)) return;
     const index = this.snap.index + 1;
     if (index >= this.questions.length) return this.finish();
     const inFeedback = Date.now() < this.feedbackUntil;

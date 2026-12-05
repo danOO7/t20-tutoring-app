@@ -101,7 +101,7 @@ export interface GameContext {
    * wrong try costs a life. (onAnswer in the brief.)
    */
   answer(questionId: string, choiceKey: string): Promise<AnswerResult>;
-  /** Move to the next question (your showQuestion is called), or finish after the last. If you don't call it within 2.5 s of a right answer, the wrapper does. */
+  /** Move to the next question (your showQuestion is called), or finish after the last. Ignored until the current question has had a try. If you don't call it within 2.5 s of a right answer, the wrapper does. */
   next(): void;
   /** Cost a life for something in the game world (e.g. a missed catch). */
   loseLife(): void;

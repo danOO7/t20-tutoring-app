@@ -189,7 +189,7 @@ export default function GameStage({
         <span>Score {snap.score}</span>
         <span aria-label={`${snap.lives} lives`}>{"♥".repeat(Math.max(0, snap.lives)) || "—"}</span>
         {snap.combo > 1 && <span className="text-accent">Combo ×{snap.combo}</span>}
-        <button type="button" onClick={() => sound.setMuted(!muted)} className="rounded-control border border-line px-2 py-0.5 text-xs" aria-pressed={muted}>
+        <button type="button" onClick={(e) => { sound.setMuted(!muted); e.currentTarget.blur(); }} className="rounded-control border border-line px-2 py-0.5 text-xs" aria-pressed={muted}>
           {muted ? "Sound off" : "Sound on"}
         </button>
       </div>

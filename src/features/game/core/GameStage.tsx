@@ -148,6 +148,13 @@ export default function GameStage({
     return () => window.removeEventListener("keydown", onKey);
   }, [ctl]);
 
+  // Keep the whole game on screen once it starts.
+  useEffect(() => {
+    if (snap.state === "playing" && snap.tries === 0 && snap.index === 0) {
+      box.current?.closest("[data-game-root]")?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }
+  }, [snap.state, snap.tries, snap.index]);
+
   const over = snap.state === "game-over" || snap.state === "finished";
   const q = over || snap.state === "intro" ? null : questions[snap.index];
   const answered = Object.keys(snap.answers).length;

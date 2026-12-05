@@ -12,7 +12,7 @@ export interface StageSize extends Layout {
 export function stageSize(containerWidth: number, viewportHeight: number, devicePixelRatio: number): StageSize {
   const cssWidth = Math.max(280, Math.floor(containerWidth));
   const portrait = cssWidth < 640;
-  const maxH = Math.max(320, viewportHeight - (portrait ? 190 : 230));
+  const maxH = Math.max(320, viewportHeight - (portrait ? 170 : 150));
   const cssHeight = Math.floor(Math.min(portrait ? cssWidth * 1.4 : cssWidth * 0.6, maxH));
   const dpr = Math.min(2, Math.max(1, devicePixelRatio || 1));
   const width = Math.round(cssWidth * dpr);

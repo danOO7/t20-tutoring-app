@@ -13,7 +13,7 @@ export interface TargetOptions {
   height?: number;
   shape?: TargetShape;
   fill?: number;
-  /** Show "1", "2"... beside the label for the keyboard path. Default true. */
+  /** Show a "1", "2"... key badge on the corner for the keyboard path. Default true. */
   showKey?: boolean;
 }
 
@@ -41,13 +41,22 @@ export class Target extends Phaser.GameObjects.Container {
         : shape === "circle"
           ? scene.add.circle(0, 0, Math.min(this.w, this.h) / 2, this.baseFill, 0.9).setStrokeStyle(u * 0.6, 0xffffff, 0.8)
           : null;
-    const text = (o.showKey ?? true) ? `${choice.index + 1}  ${choice.label}` : choice.label;
     this.label = scene.add
-      .text(0, 0, text, { fontFamily: ctx.theme.font, fontStyle: "bold", color: "#ffffff", align: "center", stroke: "#000000", strokeThickness: u * 0.7 })
+      .text(0, 0, choice.label, { fontFamily: ctx.theme.font, fontStyle: "bold", color: "#ffffff", align: "center", stroke: "#000000", strokeThickness: u * 0.7 })
       .setOrigin(0.5);
     this.fit();
     if (this.bg) this.add(this.bg);
     this.add(this.label);
+    if (o.showKey ?? true) {
+      const r = Math.max(2.2 * u, Math.min(this.w, this.h) * 0.16);
+      const kx = shape === "circle" ? -Math.min(this.w, this.h) * 0.36 : -this.w / 2 + r * 0.6;
+      const ky = shape === "circle" ? -Math.min(this.w, this.h) * 0.36 : -this.h / 2 + r * 0.6;
+      const badge = scene.add.circle(kx, ky, r, 0x000000, 0.75).setStrokeStyle(u * 0.3, 0xffffff, 0.9);
+      const key = scene.add
+        .text(kx, ky, String(choice.index + 1), { fontFamily: ctx.theme.font, fontStyle: "bold", fontSize: `${r * 1.2}px`, color: "#ffffff" })
+        .setOrigin(0.5);
+      this.add([badge, key]);
+    }
     this.setSize(this.w, this.h);
     scene.add.existing(this);
   }

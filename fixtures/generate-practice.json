@@ -3,47 +3,52 @@
     {
       "type": "multiple_choice",
       "key_idea_id": "k1",
-      "prompt": "In the number 472, what is the 7 worth?",
-      "choices": { "A": "7", "B": "70", "C": "700", "D": "72" },
+      "prompt": "A buyer works with a Florida licensee but never signs anything about their relationship. What relationship does Florida law presume?",
+      "choices": { "A": "Single agent", "B": "Transaction broker", "C": "No brokerage relationship", "D": "Dual agent" },
       "answer": "B",
-      "explanation": "The 7 is in the tens place, so it is worth 7 tens, which is 70.",
-      "hint": "Is the 7 in the ones, tens or hundreds place?"
+      "explanation": "Florida presumes every licensee is a transaction broker unless a single agent or no brokerage relationship is set up in writing (F.S. 475.278). Dual agency is illegal in Florida.",
+      "hint": "F.S. 475.278 — which relationship applies when nothing is in writing?"
     },
     {
-      "type": "fill_in",
+      "type": "multiple_choice",
       "key_idea_id": "k2",
-      "prompt": "Write 638 in expanded form: 600 + ___ + 8",
-      "choices": null,
-      "answer": "30",
-      "explanation": "The 3 is in the tens place, so it is worth 30. 638 = 600 + 30 + 8.",
-      "hint": "What is the 3 worth in 638?"
+      "prompt": "Which duty does a single agent owe that a transaction broker does NOT?",
+      "choices": { "A": "Dealing honestly and fairly", "B": "Accounting for all funds", "C": "Loyalty", "D": "Presenting all offers on time" },
+      "answer": "C",
+      "explanation": "Loyalty, obedience, full disclosure and full confidentiality are fiduciary duties only a single agent owes. The other three are owed by transaction brokers too (F.S. 475.278).",
+      "hint": "F.S. 475.278 — look for the fiduciary duties."
+    },
+    {
+      "type": "multiple_choice",
+      "key_idea_id": "k5",
+      "prompt": "The seller's agent earns 6% commission on a $480,000 sale. The listing broker and buyer's broker split it 50/50. How much does the listing broker receive?",
+      "choices": {
+        "A": "Total Commission (6%) — $28,800",
+        "B": "Listing Broker Share (50%) — $14,400",
+        "C": "Buyer's Broker Share (50%) — $14,400",
+        "D": "Agent Net After Splits — $10,080"
+      },
+      "answer": "B",
+      "explanation": "The listing broker receives $14,400 — that's 50% of the total 6% commission on a $480,000 sale ($480,000 × 6% = $28,800; half is $14,400). Commission splits between the listing broker and cooperating broker must be agreed in writing before closing.",
+      "hint": "Sale price × rate gives the total; the 50/50 split halves it."
     },
     {
       "type": "multiple_choice",
       "key_idea_id": "k3",
-      "prompt": "Which number is bigger: 518 or 581?",
-      "choices": { "A": "518", "B": "581", "C": "They are the same" },
-      "answer": "B",
-      "explanation": "Both have 5 hundreds, so compare the tens: 8 tens is more than 1 ten, so 581 is bigger.",
-      "hint": "The hundreds are the same — which place do you compare next?"
+      "prompt": "A licensee has no brokerage relationship with a buyer. When must the no brokerage relationship notice be given?",
+      "choices": { "A": "Before showing a property", "B": "At the closing table", "C": "After the first offer is written", "D": "Only if the buyer asks for it" },
+      "answer": "A",
+      "explanation": "The no brokerage relationship notice must be given before showing a property (F.S. 475.278). The licensee still owes honesty, disclosure of known facts that affect value, and accounting for funds.",
+      "hint": "F.S. 475.278 — the notice comes before the first showing."
     },
     {
-      "type": "fill_in",
+      "type": "multiple_choice",
       "key_idea_id": "k4",
-      "prompt": "10 tens is the same as ___ hundred.",
-      "choices": null,
-      "answer": "1",
-      "explanation": "Ten tens regroup into one hundred, so 10 tens = 100.",
-      "hint": "10 ones makes 1 ten. What does 10 tens make?"
-    },
-    {
-      "type": "short_answer",
-      "key_idea_id": "k1",
-      "prompt": "A friend says the 9 in 295 is worth 900 because 9 is a big digit. Explain in your own words what it is really worth and why.",
-      "choices": null,
-      "answer": "The 9 is worth 90. It is in the tens place, so it means 9 tens, not 9 hundreds.",
-      "explanation": "The place — not the size of the digit — decides what it is worth.",
-      "hint": "Which place is the 9 sitting in?"
+      "prompt": "A single agent for a seller wants to become a transaction broker. What does Florida law require?",
+      "choices": { "A": "A verbal OK from the seller", "B": "The seller's written consent before the change", "C": "Nothing — the change is automatic", "D": "Permission from the buyer" },
+      "answer": "B",
+      "explanation": "A single agent may change to a transaction broker only with the principal's written consent before the change — the Consent to Transition to Transaction Broker notice (F.S. 475.278).",
+      "hint": "F.S. 475.278 — think of the Consent to Transition notice."
     }
   ]
 }

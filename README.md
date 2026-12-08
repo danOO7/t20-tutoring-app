@@ -1,53 +1,50 @@
-# starter — "Learning Mission"
+# DealReady — Florida real estate license prep (team T20)
 
-A small tutoring app that becomes yours. It has four screens:
+A tutoring app for **Jorge**, a former software engineer changing careers into
+real estate. He works full-time, studies at night, and needs **75 of 100** on
+the Florida Real Estate Sales Associate exam (about 45% law, 45% principles
+and practices, 10% math).
 
-1. **Get to know me** — who the learner is and why they're learning.
-2. **What I'm studying** — paste notes or upload photos/a PDF, and the app picks out the key ideas.
-3. **Practice** — questions written from those ideas, answered right in the app.
-4. **How did I do** — each answer marked, with kind feedback and what to try next.
+Built from the Next.js tutoring starter, keeping its four screens in order:
+
+1. **Get to know me** (`/onboard`) — name, target exam, why he's studying,
+   skill level, the exam topic that feels toughest (Contracts, Brokerage
+   Activities, Residential Mortgages, Property Rights) and English/Spanish.
+2. **What I'm studying** (`/sessions/new` → `/sessions/[id]/material`) —
+   upload a photo or PDF of a pre-license chapter or missed practice-test
+   questions, paste notes, or use the sample (Chapter 7 — Brokerage
+   Relationships). The app reads it and lists the key ideas and pages.
+3. **Practice** (`/sessions/[id]/practice`) — **Close the Deal**: each round
+   is a property moving Listing → Offer → Inspection → Closing. Tap the right
+   line on the closing statement (or press 1–4, then Enter). Right: the deal
+   advances and a SOLD sign drops on the house. Wrong: the house cracks, and
+   three cracks means the buyer walks. Each pick fills a hidden answer field;
+   **Submit answers** sends them for marking.
+4. **How did I do** (`/sessions/[id]/results`) — readiness against the 75%
+   passing line, closings this week, the rule behind every question, and one
+   weak area to drill next.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000 — runs on fixtures, no API key needed
 ```
 
-Open http://localhost:3000. No accounts, no keys — the built-in mock AI
-(`AI_PROVIDER=mock`, the default) answers from the files in `fixtures/`, so
-everything works offline. On the "What I'm studying" screen, click
-**"Use the sample material"** to try it with nothing to upload.
+Set `AI_PROVIDER` and a key in `.env.local` to read real uploads (see
+`.env.example`). Without one, the mock AI answers from `fixtures/`.
 
-## Make it yours
+## Where things live
 
-- `mission.config.ts` — the learner, topic, level, question types, colors. Start here.
-- `prompts/teaching-style.md` and `prompts/feedback.md` — how the AI writes, in plain words.
-- `fixtures/` — what the mock AI answers. Rewrite them for your learner so the demo shows your content.
-- `src/features/` — add a feature and switch it on in the config.
-- `src/theme/` — the look.
+- `mission.config.ts` — learner, exam, game mode.
+- `prompts/` — teaching style (Florida exam mix, statute citations) and coach-style feedback.
+- `fixtures/` — sample chapter, key ideas, the five practice questions, marking.
+- `src/features/game/team/` — the Close the Deal game (Phaser).
+- `src/theme/` and `src/app/_dealready/` — DealReady's navy and gold look.
 
-### Practice as a game
-
-Set `practice.mode: "game"` (multiple choice only) and have your Devin build
-your game from your stickies — see [`src/features/game/README.md`](src/features/game/README.md).
-Paste this into your team's Devin:
-
-> Our Practice is a game. Read the game stickies on our Practice card and build
-> a new game from them in `src/features/game/team/`, following
-> `src/features/game/README.md`.
-
-## Check your work
+## Check and record
 
 ```bash
-npm run check        # the submission checklist (pass it before you're done)
-npm run demo:record  # records submission/demo.webm of the whole flow
+npm run check        # the kit's rules, lint and build
+npm run demo:record  # walkthrough video → submission/
 ```
-
-Some files are locked ("core" — the check will tell you if one changed).
-Add new things in `src/features/` or `src/app/` instead.
-
-## Real AI (optional)
-
-Copy `.env.example` to `.env.local`, set `AI_PROVIDER` to `gemini`,
-`anthropic` or `openai`, and add the matching key. The mock works without any.

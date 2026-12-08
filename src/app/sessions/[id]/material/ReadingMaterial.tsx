@@ -56,9 +56,9 @@ export function ReadingMaterial({ sessionId, status, error }: { sessionId: strin
   }
 
   return (
-    <Notice title="Reading the material…">
-      The app is picking out the key ideas to practice. This usually takes under a minute
-      {seconds > 0 && ` (${seconds}s so far)`}. You can leave this page open.
+    <Notice title="Reading your material…">
+      DealReady is reading each page and picking out the key ideas your practice deal will test. This usually takes
+      under a minute{seconds > 0 && ` (${seconds}s so far)`}. You can leave this page open.
     </Notice>
   );
 }

@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Badge, ButtonLink, Card, PageShell } from "@/components/ui";
 import { getProfile, listSessions, getSession } from "@/lib/store";
-import { APP_NAME, APP_TAGLINE } from "@/theme/brand";
+import { Column, NavBar, TabBar, Title, cardClass, goldButton } from "./_dealready/chrome";
 
 // Home: onboarding until there's a profile, then the sessions list.
 export default function Home() {
   return (
-    <Suspense fallback={<PageShell title={APP_NAME} intro={APP_TAGLINE}>{null}</PageShell>}>
-      <HomeContent />
-    </Suspense>
+    <>
+      <NavBar />
+      <Suspense fallback={<Column tabs>{null}</Column>}>
+        <HomeContent />
+      </Suspense>
+      <TabBar active="study" />
+    </>
   );
 }
 
@@ -28,56 +31,50 @@ async function HomeContent() {
   if (!profile) redirect("/onboard");
 
   const sessions = await listSessions();
-  const date = (iso: string) =>
-    new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const level = profile.level.charAt(0).toUpperCase() + profile.level.slice(1);
 
   return (
-    <PageShell
-      title="Your sessions"
-      intro={`Tutoring ${profile.learnerName} in ${profile.topic} · ${profile.level}`}
-      actions={
-        <Link href="/onboard" className="text-sm text-ink-muted hover:text-ink">
-          Change
-        </Link>
-      }
-    >
-      <div className="grid gap-6">
-        <div>
-          <ButtonLink href="/sessions/new" size="lg">
-            Start a new session
-          </ButtonLink>
-        </div>
+    <Column tabs>
+      <Title
+        sub={
+          <>
+            {profile.topic} · {level}{" "}
+            <Link href="/onboard" className="font-semibold text-gold hover:underline">
+              Change
+            </Link>
+          </>
+        }
+      >
+        Welcome back, {profile.learnerName.split(/\s+/)[0]}
+      </Title>
+      <Link href="/sessions/new" className={goldButton}>
+        Start a new session
+      </Link>
+      <section className={cardClass}>
+        <h2 className="mb-3 font-display text-lg font-bold text-ink">Your study sessions</h2>
         {sessions.length === 0 ? (
-          <Card>
-            <p className="text-ink-muted">
-              No sessions yet. Start one by sharing what&apos;s being studied — the app builds practice from it.
-            </p>
-          </Card>
+          <p className="text-ink-muted">No sessions yet. Upload a chapter or practice test and DealReady builds a deal for you to close.</p>
         ) : (
-          <Card title="Past and current sessions">
-            <ul className="divide-y divide-line">
-              {await Promise.all(
-                sessions.map(async (s) => (
-                  <li key={s.id}>
-                    <Link
-                      href={await sessionHref(s.id)}
-                      className="flex items-center justify-between gap-4 py-3 hover:text-accent"
-                    >
-                      <span>
-                        <span className="font-medium">{s.title || "Untitled session"}</span>
-                        <span className="block text-sm text-ink-muted">Started {date(s.started_at)}</span>
-                      </span>
-                      <Badge tone={s.status === "completed" ? "success" : "accent"}>
-                        {s.status === "completed" ? "Completed" : "In progress"}
-                      </Badge>
-                    </Link>
-                  </li>
-                )),
-              )}
-            </ul>
-          </Card>
+          <ul className="divide-y divide-line">
+            {await Promise.all(
+              sessions.map(async (s) => (
+                <li key={s.id}>
+                  <Link href={await sessionHref(s.id)} className="flex items-center justify-between gap-4 py-3 hover:text-gold">
+                    <span>
+                      <span className="font-medium text-ink">{s.title || "Untitled session"}</span>
+                      <span className="block text-sm text-ink-muted">Started {date(s.started_at)}</span>
+                    </span>
+                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${s.status === "completed" ? "bg-success-soft text-success" : "bg-gold-soft text-gold"}`}>
+                      {s.status === "completed" ? "Closed" : "In progress"}
+                    </span>
+                  </Link>
+                </li>
+              )),
+            )}
+          </ul>
         )}
-      </div>
-    </PageShell>
+      </section>
+    </Column>
   );
 }

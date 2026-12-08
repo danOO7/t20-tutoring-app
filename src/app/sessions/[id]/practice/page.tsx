@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Badge, Button, PageShell } from "@/components/ui";
+import Link from "next/link";
+import { Badge } from "@/components/ui";
+import { Column, NavBar, TabBar, cardClass, navyButton } from "../../../_dealready/chrome";
 import { mission } from "@mission";
 import { getProfile, getSession } from "@/lib/store";
 import { GameMount } from "@/features/game/core/GameMount";
@@ -18,9 +20,9 @@ export default function PracticePage({ params }: PageProps<"/sessions/[id]/pract
   return (
     <Suspense
       fallback={
-        <PageShell title="Practice">
+        <Column>
           <p className="text-ink-muted">Loading…</p>
-        </PageShell>
+        </Column>
       }
     >
       {params.then(({ id }) => <Practice id={id} />)}
@@ -39,13 +41,15 @@ async function Practice({ id }: { id: string }) {
   const game = mission.practice.mode === "game";
   const learnerName = game ? ((await getProfile())?.learnerName || mission.learner.name).trim().split(/\s+/)[0] : "";
   const submit = (
-    <Button type="submit" size="lg" data-step="submit-answers">
-      How did I do?
-    </Button>
+    <button type="submit" className={navyButton} data-step="submit-answers">
+      Submit answers
+    </button>
   );
 
   return (
-    <PageShell title={session.material.title || "Practice"} intro="Step 3 of 4: answer what you can — your try is what counts.">
+    <>
+    <NavBar />
+    <Column tabs>
       {!ready ? (
         <StartingPractice sessionId={id} status={practice.status} error={practice.error} count={mission.practice.count} />
       ) : game ? (
@@ -53,6 +57,10 @@ async function Practice({ id }: { id: string }) {
           <GameMount sessionId={id} questions={toGameQuestions(practice.questions)} learnerName={learnerName} problem={gameProblem(practice.questions)}>
             {submit}
           </GameMount>
+          <HowToPlay />
+          <Link href={`/sessions/${id}/material`} className="justify-self-center font-bold text-gold hover:underline">
+            ← Back to Study Plan
+          </Link>
         </form>
       ) : (
         <form action={submitAnswers.bind(null, id)} className="grid gap-6">
@@ -123,6 +131,27 @@ async function Practice({ id }: { id: string }) {
           <div>{submit}</div>
         </form>
       )}
-    </PageShell>
+    </Column>
+    <TabBar active="practice" practiceHref={`/sessions/${id}/practice`} />
+    </>
+  );
+}
+
+/** The prototype's "How to Play" card under the game. */
+function HowToPlay() {
+  return (
+    <details open className={`${cardClass} group`}>
+      <summary className="flex cursor-pointer list-none items-center justify-between font-display font-bold text-ink">
+        <span>
+          <span aria-hidden>📖</span> How to Play
+        </span>
+        <span aria-hidden className="text-ink-muted transition group-open:rotate-180">⌄</span>
+      </summary>
+      <ul className="mt-3 grid gap-2 text-sm text-ink">
+        <li>✅ Right answer → deal advances (Listing → Offer → Inspection → Closing). Land a SOLD sign!</li>
+        <li>❌ Wrong answer → a crack appears on the house. Three cracks and the buyer walks.</li>
+        <li>🎯 Score 75+ to pass and earn your license readiness badge.</li>
+      </ul>
+    </details>
   );
 }

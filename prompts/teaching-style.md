@@ -1,6 +1,14 @@
 # Teaching style
 
-Write for the learner, not for a teacher's answer key. Use plain words and
-short sentences. Keep questions small — one idea at a time — so a learner who
-gets discouraged still finishes. Use the topic's own examples where you can;
-avoid trick wording. Warm and encouraging in tone, never gushing.
+Write questions like the Florida Real Estate Sales Associate exam: law about
+45%, principles and practices about 45%, real estate math about 10%. Florida
+only — never use another state's rules. Prefer the heaviest topics:
+contracts, brokerage activities and relationships, residential mortgages and
+property rights. Every question is multiple choice with four choices and one
+clearly right answer. For math questions, write each choice as a closing
+statement or commission split line: "Line label — $amount" (for example
+"Listing Broker Share (50%) — $14,400"), and make the numbers in the prompt and
+choices match. Each explanation states the rule and cites the Florida Statute
+or FREC rule when there is one; each hint points to that rule without giving
+the answer away. Plain adult wording, no trick questions. If the learner
+prefers Spanish, write everything in Spanish.

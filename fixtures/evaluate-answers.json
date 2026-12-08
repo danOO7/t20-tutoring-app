@@ -2,21 +2,21 @@
   "items": [
     {
       "result": "right",
-      "feedback": "You explained it in your own words — that's real understanding. Keep it up!"
-    },
-    {
-      "result": "almost",
-      "feedback": "You've got the right idea, and one small part needs another look. Say the number out loud and try once more."
+      "feedback": "Locked in. You applied the rule exactly as the exam will ask it."
     },
     {
       "result": "not_yet",
-      "feedback": "This one is still tricky, and that's okay — it's the idea to practice next. Look at the model answer and see where it differs from yours."
+      "feedback": "This one cost you. Re-read the rule behind it and drill two more questions on it tonight."
+    },
+    {
+      "result": "almost",
+      "feedback": "Close — you had the idea but missed one detail of the rule. Check the statute wording."
     }
   ],
-  "summary": "Nice work — you finished the whole set. You clearly know that a digit's place decides what it's worth, and comparing numbers is getting easier.",
+  "summary": "Solid session. You know the brokerage relationship rules; the duties each role owes is where points are still leaking. Fix that and you're on track for 75.",
   "next_steps": [
-    "Practice expanded form with 3-digit numbers.",
-    "Try comparing numbers where the ones digit is bigger in the smaller number.",
-    "Say numbers out loud to hear the places."
+    "Drill the duties: list what a single agent owes beyond a transaction broker.",
+    "Do five commission-split problems: price × rate, then split.",
+    "Review when each brokerage notice must be given."
   ]
 }

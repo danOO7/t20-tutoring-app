@@ -24,26 +24,22 @@ export interface MissionConfig {
 }
 
 export const mission: MissionConfig = {
-  appName: "Learning Mission",
-  tagline: "Practice built around one learner, from what they're studying.",
+  appName: "DealReady",
+  tagline: "Florida real estate license prep, built around you.",
   learner: {
-    name: "Alex",
-    persona: "a 3rd grader who gets discouraged by long worksheets",
-    goal: "feel confident on next week's quiz",
+    name: "Jorge",
+    persona: "a former software engineer changing careers into real estate, studying at night after work",
+    goal: "Career change from software engineering into real estate. Finished my 63-hour pre-license course; brokerage questions still trip me up. I need 75 of 100 to pass.",
   },
-  topic: "place value",
+  topic: "Florida Real Estate License Exam",
   level: "beginner",
   material: {
     kinds: ["text", "photo", "pdf"],
-    prompt: "What is Alex studying?",
-    examples: "e.g. class notes, a textbook page, or a photo of a worksheet about place value",
+    prompt: "Upload your study material",
+    examples: "Paste chapter text, questions, or key terms here…",
   },
-  practice: {
-    questionTypes: ["multiple_choice", "fill_in", "short_answer"],
-    count: 5,
-    mode: "quiz", // "game" turns screen 3 into the team's game: see src/features/game/README.md
-  },
-  feedback: { tone: "encouraging" },
-  features: ["read-aloud"],
-  theme: { accent: "#00d8ff" },
+  practice: { questionTypes: ["multiple_choice"], count: 5, mode: "game" },
+  feedback: { tone: "direct" },
+  features: [],
+  theme: { accent: "#1B3A6B" },
 };

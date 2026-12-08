@@ -1,22 +1,26 @@
 {
-  "title": "Place value notes",
-  "summary": "These notes explain how each digit in a number has a place that says what it is worth. They cover reading numbers like 345 as 300 + 40 + 5, comparing numbers place by place, and regrouping 10 of one place into 1 of the next.",
+  "title": "Chapter 7 — Brokerage Relationships",
+  "summary": "This chapter covers the three Florida brokerage relationships — transaction broker, single agent and no brokerage relationship — which duties each one owes, when each notice is given, how a single agent changes to a transaction broker, and how a commission is split between brokers.",
   "key_ideas": [
     {
-      "title": "Each digit has a place",
-      "explanation": "Where a digit sits in a number tells you what it is worth — hundreds, tens or ones."
+      "title": "Transaction broker is presumed",
+      "explanation": "Under F.S. 475.278, every Florida licensee is presumed to be a transaction broker unless a single agent or no brokerage relationship is set up in writing."
     },
     {
-      "title": "Expanded form",
-      "explanation": "A number can be written as the sum of what each digit is worth, like 345 = 300 + 40 + 5."
+      "title": "Single agent duties",
+      "explanation": "A single agent adds loyalty, confidentiality, obedience and full disclosure to the duties a transaction broker owes."
     },
     {
-      "title": "Comparing numbers",
-      "explanation": "To see which number is bigger, compare digits starting at the biggest place, not the ones place."
+      "title": "No brokerage relationship notice",
+      "explanation": "A licensee with no brokerage relationship must still deal honestly, disclose known facts that affect value, account for funds, and give the notice before showing a property."
     },
     {
-      "title": "Regrouping",
-      "explanation": "Ten of one place makes one of the next place up — 10 ones is 1 ten, 10 tens is 1 hundred."
+      "title": "Changing roles needs written consent",
+      "explanation": "A single agent can become a transaction broker only with the principal's written consent before the change."
+    },
+    {
+      "title": "Commission splits",
+      "explanation": "Commissions are set by agreement. Total commission = sale price × rate; a 50/50 co-brokerage split gives each broker half."
     }
   ]
 }

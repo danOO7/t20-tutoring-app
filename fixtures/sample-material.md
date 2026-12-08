@@ -1,14 +1,13 @@
-Place value — class notes
+Chapter 7 — Brokerage Relationships
 
-Every digit in a number has a place, and the place tells you what the digit
-is worth. In 345, the 3 is in the hundreds place, so it means 300. The 4 is
-in the tens place, so it means 40. The 5 is in the ones place, so it means 5.
+A brokerage relationship is created when a real estate licensee provides real estate services to a buyer or seller. Florida law requires that all licensees disclose their role at the first contact. The three types of brokerage relationships are transaction broker, single agent, and no brokerage relationship. (Chapter 475.278, Florida Statutes.)
 
-A number like 345 is really 300 + 40 + 5. That is called expanded form.
+Transaction broker. Florida presumes that every licensee is working as a transaction broker unless a single agent or no brokerage relationship is established in writing. A transaction broker gives limited representation to the buyer, the seller, or both. Duties: dealing honestly and fairly; accounting for all funds; using skill, care and diligence; disclosing all known facts that materially affect the value of residential property and are not readily observable; presenting all offers and counteroffers in a timely manner; limited confidentiality; and any additional duties agreed to in writing.
 
-When you compare two numbers, start at the biggest place. 462 is bigger than
-449 because 6 tens is more than 4 tens — it doesn't matter that 9 is bigger
-than 2 in the ones place.
+Single agent. A single agent represents only the buyer or only the seller, in a fiduciary relationship. On top of the transaction broker duties, a single agent owes loyalty, confidentiality, obedience and full disclosure. The single agent notice must be given before or at the time of entering into a listing or representation agreement, or before showing property, whichever comes first.
 
-You can also regroup: 10 ones makes 1 ten, and 10 tens makes 1 hundred. So
-14 tens is the same as 1 hundred and 4 tens, or 140.
+Changing roles. A single agent may become a transaction broker only with the principal's written consent before the change (the Consent to Transition to Transaction Broker notice).
+
+No brokerage relationship. A licensee who has no brokerage relationship still must deal honestly and fairly, disclose known facts that materially affect the value of residential property, and account for all funds. The notice must be given before showing a property.
+
+Commission splits. The commission is set by agreement, never by law. Example: a 6% commission on a $480,000 sale is $28,800. With a 50/50 co-brokerage split, the listing broker and the buyer's broker each receive $14,400; the listing broker then pays its sales associate under their own agreement.
